@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LIDEL MED - Produtos Médicos e Ortopédicos</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="logo-lidelmed.jpg">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="LIDEL MED">
+  <meta name="theme-color" content="#007bff">
+</head>
+<body>
+  <div class="card">
+    <img src="logo-lidelmed.jpg" alt="LIDEL MED" class="logo-topo">
+
+    <div class="letreiro">
+      <p>FRETE GRÁTIS PARA ITABUNA</p>
+    </div>
+
+    <!-- Botão para baixar/instalar o app na tela inicial do celular.
+         No Android (Chrome) ele abre a instalação; no iPhone ele mostra
+         como adicionar à tela inicial pelo Safari. -->
+    <button type="button" id="btn-instalar" class="btn-instalar">📲 Baixar o App</button>
+    <p id="instalar-ajuda" class="instalar-ajuda" hidden>Para instalar: no Android (Chrome), toque nos três pontinhos e em “Instalar app” ou “Adicionar à tela inicial”. No iPhone (Safari), toque em Compartilhar e em “Adicionar à Tela de Início”.</p>
+
+    <!-- Só a busca e a ordenação ficam fixas no topo.
+         Os filtros de categoria e a contagem ficam no fluxo normal
+         da página (abaixo), para rolar junto e não esconder os produtos. -->
+    <div class="toolbar">
+      <input type="search" id="busca" placeholder="Buscar produto..." aria-label="Buscar produto">
+      <label class="ordenar-rotulo" for="ordenar">Ordenar</label>
+      <select id="ordenar" aria-label="Ordenar produtos">
+        <option value="destaques">Destaques</option>
+        <option value="menor-preco">Menor preço</option>
+        <option value="maior-preco">Maior preço</option>
+        <option value="nome">Nome (A–Z)</option>
+      </select>
+    </div>
+
+    <div class="filters">
+      <div id="categorias" class="chips" aria-label="Filtrar por categoria"></div>
+      <p id="contador" class="contador">Carregando produtos...</p>
+    </div>
+
+    <div id="produtos" class="grid">
+      Carregando produtos...
+    </div>
+
+    <a class="btn-app" href="https://lidelmed.com.br" target="_blank">
+      🌐 Acessar Site Completo LIDEL MED
+    </a>
+
+    <div class="whats-box">
+      <h2>Fale Conosco</h2>
+      <a class="btn-whats" href="https://wa.me/557398144898?text=Olá%20LIDEL%20MED!">
+        📱 WhatsApp 1: 73 9814-4898
+      </a>
+      <a class="btn-whats" href="https://wa.me/557333915795?text=Olá%20LIDEL%20MED!">
+        📱 WhatsApp 2: 73 3391-5795
+      </a>
+    </div>
+  </div>
+
+  <!-- Janela de detalhes do produto (abre ao clicar/tocar em um produto) -->
+  <div id="modal-produto" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-nome">
+    <div class="modal-conteudo">
+      <button type="button" id="modal-fechar" class="modal-fechar" aria-label="Fechar detalhes do produto">×</button>
+      <img id="modal-imagem" src="" alt="">
+      <p id="modal-categoria" class="modal-categoria"></p>
+      <h2 id="modal-nome"></h2>
+      <p id="modal-descricao" class="modal-descricao"></p>
+      <p id="modal-preco-avista" class="preco-avista"></p>
+      <p id="modal-preco-cartao" class="preco-parcelado"></p>
+      <p id="modal-estoque" class="modal-estoque"></p>
+      <a id="modal-whats" href="#" target="_blank" class="btn-whats">Comprar no WhatsApp</a>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
