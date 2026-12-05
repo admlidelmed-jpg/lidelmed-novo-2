@@ -88,7 +88,8 @@
     "imagem": "cadeira-de-rodas-120KG-mm.jpg",
     "descricao": "Cadeira de rodas 120KG mm",
     "estoque": 10
-  },
+  },
+
   {
     "id": 11,
     "nome": "Meias de compressao Sigvaris",
@@ -301,26 +302,6 @@
     "estoque": 1
   },
   {
-    "id": 34,
-    "nome": "Cadeira Higienica Monaco",
-    "categoria": "Cadeiras Higienicas",
-    "preco_avista": 850,
-    "preco_cartao": 900,
-       "imagem": "cadeira-higienica-monaco.jpg",
-    "descricao": "Cadeira Higienica Monaco",
-    "estoque": 10
-  },
-  {
-    "id": 35,
-    "nome": "Cadeira Higienica 3 em 1",
-    "categoria": "Cadeiras Higienicas",
-    "preco_avista": 900,
-    "preco_cartao": 1100,
-    "imagem": "cadeira-higienica-3-em-1.jpg",
-    "descricao": "Cadeira Higienica 3 em 1",
-    "estoque": 10
-  },
-  {
     "id": 36,
     "nome": "Cama 2 Movimentos Hospitalar",
     "categoria": "Mobilidade",
@@ -345,7 +326,7 @@
     "nome": "Cadeira Higienica Chicago",
     "categoria": "Cadeiras Higienicas",
     "preco_avista": 900,
-    "preco_cartao": 1000,
+    "preco_cartao": 950,
       "imagem": "cadeira-higienica-chicago.jpg",
     "descricao": "Cadeira Higienica Chicago",
     "estoque": 10
@@ -384,8 +365,8 @@
     "id": 42,
     "nome": "Maca Clinica",
     "categoria": "Mobilidade",
-    "preco_avista": 1000,
-    "preco_cartao": 900,
+    "preco_avista": 800,
+    "preco_cartao": 750,
     "imagem": "maca-clinica.jpg",
     "descricao": "Maca Clinica",
     "estoque": 3
@@ -402,7 +383,7 @@
 {
   "id": 44,
   "nome": "Colchão Pneumático Dellamed 220V e 127V",
-  "preco_avista": 300,
+  "preco_avista": 280,
   "preco_cartao": 280,
   "imagem": "colchao-pneumatico-dellamed-220V-e-127V.jpg",
   "descricao": "Colchão pneumático anti escaras Dellamed.",
