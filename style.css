@@ -1,141 +1,298 @@
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body { 
-  font-family: Arial; 
-  background: linear-gradient(135deg, #e5d314 0%, #d97706 100%); 
-  min-height: 100vh; 
-  padding: 20px; 
-  display: flex; 
+ * { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(135deg, #e5d314 0%, #d97706 100%);
+  min-height: 100vh;
+  padding: 20px;
+  display: flex;
   justify-content: center;
 }
-.card { 
-  background: white; 
-  width: 100%; 
-  max-width: 900px; 
-  padding: 30px 20px; 
-  border-radius: 24px; 
-  box-shadow: 0 12px 32px rgba(0,0,0,0.2); 
-  text-align: center; 
+
+.card {
+  background: white;
+  width: 100%;
+  max-width: 900px;
+  padding: 30px 20px;
+  border-radius: 24px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+  text-align: center;
 }
+
+.logo-topo {
+  max-width: 180px;
+  display: block;
+  margin: 0 auto 15px auto;
+}
+
+/* Banner: texto estático, centralizado e com quebra de linha,
+   para aparecer inteiro no celular (antes o letreiro animado cortava). */
 .letreiro {
-  background-color: #FFFACD; /* amarelo bebê */
-  color: #C0392B; /* vermelho */
-  padding: 10px 0;
-  overflow: hidden; /* esconde o que passar */
-  white-space: nowrap; /* não quebra a linha */
+  background-color: #FFFACD;
+  color: #C0392B;
+  padding: 10px 12px;
+  border-radius: 12px;
+  overflow: visible;
+  white-space: normal;
+  margin-bottom: 16px;
 }
+
 .letreiro p {
-  display: inline-block;
-  padding-left: 100%; /* começa fora da tela */
-  animation: rolar 15s linear infinite; /* faz correr */
   font-size: 1.2em;
   font-weight: bold;
   margin: 0;
+  line-height: 1.3;
 }
 
-@keyframes rolar {
-  0% { transform: translateX(0); }
- 100% { transform: translateX(-100%); }
+/* Botão "Baixar o App": instala o app na tela inicial do celular. */
+.btn-instalar {
+  background: #C0392B;
+  color: #fff;
+  border: none;
+  width: 100%;
+  padding: 16px;
+  border-radius: 12px;
+  font-weight: bold;
+  font-size: 17px;
+  cursor: pointer;
+  margin-bottom: 12px;
 }
-.subtitulo { 
-  color: #666; 
-  font-size: 16px; 
-  margin-bottom: 25px; 
+
+.btn-instalar:active {
+  background: #800020;
+}
+
+.instalar-ajuda {
+  background: #FFFACD;
+  color: #333;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+
+.subtitulo {
+  color: #666;
+  font-size: 16px;
+  margin-bottom: 25px;
+}
+
+/* Barra de busca + ordenação: a ÚNICA parte fixa no topo.
+   Ela é pequena, por isso não esconde os produtos ao rolar. */
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: #ffffff;
+  padding: 12px 0;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.toolbar input[type="search"] {
+  flex: 1;
+  min-width: 180px;
+  padding: 12px 14px;
+  font-size: 16px;
+  border: 2px solid #FFD700;
+  border-radius: 12px;
+  outline: none;
+}
+
+.toolbar input[type="search"]:focus {
+  border-color: #d97706;
+}
+
+.ordenar-rotulo {
+  font-size: 14px;
+  font-weight: bold;
+  color: #800020;
+}
+
+.toolbar select {
+  padding: 12px 10px;
+  font-size: 16px;
+  border: 2px solid #FFD700;
+  border-radius: 12px;
+  background: #fff;
+}
+
+/* Filtros de categoria e contagem: fluxo normal da página,
+   NÃO fixos. Eles rolam junto com a página e somem ao descer,
+   deixando os produtos visíveis (correção do bug relatado). */
+.filters {
+  text-align: left;
+  margin: 8px 0 4px 0;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  border: 2px solid #FFD700;
+  background: #fff;
+  color: #800020;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.chip:hover {
+  background: #FFFACD;
+}
+
+.chip.ativo {
+  background: #FFD700;
+  color: #800020;
+}
+
+.contador {
+  color: #666;
+  font-size: 14px;
+  margin: 12px 0 4px 0;
 }
 
 /* GRADE DE PRODUTOS */
-.grid { 
-  display: grid; 
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); 
-  gap: 15px; 
-  margin: 20px 0; 
-  text-align: left; 
-}
-.card-produto { 
-  background: #FFFE55C; 
-  padding: 15px; 
-  border-radius: 12px; 
-  border: 2px solid #FFD700; 
-}
-.card-produto h3 { 
-  font-size: 18px; 
-  color: #800020; 
-  margin-bottom: 8px; 
-}
-.card-produto p { 
-  font-size: 14px; 
-  color: #333; 
-  margin: 4px 0; 
-}
-.preco-avista { 
-  font-weight: bold; 
-  color: #d97706; 
-  font-size: 20px; 
-}
-.preco-parcelado { 
-  color: #555; 
-  font-size: 14px; 
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 15px;
+  margin: 20px 0;
+  text-align: left;
 }
 
-/* WHATSAPP */
-.whats-box { margin-top: 30px; padding-top: 20px; border-top: 2px solid #eee; }
-.whats-box h2 { color: #d97706; margin-bottom: 15px; }
-.btn-whats { 
-  background: #25D366; 
-  color: white; 
-  padding: 16px; 
-  border-radius: 12px; 
-  text-decoration: none; 
-  display: block; 
-  font-weight: bold; 
-  font-size: 16px; 
-  margin-bottom: 10px; 
-}
-.btn-whats:active { background: #1da851; }
-.tel { color: #999; font-size: 14px; margin-top: 10px; }
-.logo { 
-  width: 120px; 
-  margin-bottom: 10px; 
-}
 .card-produto {
   text-align: center;
   border: 1px solid #ddd;
   border-radius: 12px;
   padding: 15px;
   background: #fff;
+  cursor: pointer;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.card-produto:hover,
+.card-produto:focus {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+.card-produto h3 {
+  font-size: 18px;
+  color: #800020;
+  margin-bottom: 8px;
+}
+
+.card-produto p {
+  font-size: 14px;
+  color: #333;
+  margin: 4px 0;
 }
 
 .card-produto img {
   width: 100%;
   height: 200px;
-  object-fit: contain;  /* mudei de cover pra contain */
+  object-fit: contain;
   border-radius: 8px;
   margin-bottom: 10px;
- background:#FFE55C; /* amarelo manteiga mais forte */
-}
-.btn-app { 
-  background: #d97706; 
-  color: white; 
-  padding: 16px; 
-  border-radius: 12px; 
-  text-decoration: none; 
-  display: block; 
-  font-weight: bold; 
-  font-size: 16px; 
-  margin: 20px 0; 
+  background: #FFE55C;
+  cursor: pointer;
 }
 
-.logo-marquee {
-  height: 25px; 
-  vertical-align: middle;
-  margin: 0 8px;
+.preco-avista {
+  font-weight: bold;
+  color: #d97706;
+  font-size: 20px;
 }
 
-@media (max-width: 768px) {
-  .logo-marquee {
-    height: 35px;
+.preco-parcelado {
+  color: #555;
+  font-size: 14px;
+}
 
-    /* GALERIA COM SETAS */
-.galeria-modal {
+.preco-consulta {
+  font-weight: bold;
+  color: #800020;
+  font-size: 18px;
+}
+
+.estoque {
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.estoque-em {
+  color: #1a7f37;
+}
+
+.estoque-consultar {
+  color: #b45309;
+}
+
+/* WHATSAPP */
+.whats-box {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 2px solid #eee;
+}
+
+.whats-box h2 {
+  color: #d97706;
+  margin-bottom: 15px;
+}
+
+.btn-whats {
+  background: #25D366;
+  color: white;
+  padding: 16px;
+  border-radius: 12px;
+  text-decoration: none;
+  display: block;
+  font-weight: bold;
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.btn-whats:active {
+  background: #1da851;
+}
+
+.tel {
+  color: #999;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+.logo {
+  width: 120px;
+  margin-bottom: 10px;
+}
+
+.btn-app {
+  background: #d97706;
+  color: white;
+  padding: 16px;
+  border-radius: 12px;
+  text-decoration: none;
+  display: block;
+  font-weight: bold;
+  font-size: 16px;
+  margin: 20px 0;
+}
+
+/* JANELA DE DETALHES DO PRODUTO (MODAL)
+   Regras no nível principal do arquivo (não aninhadas em @media,
+   como estava o CSS antigo da galeria, que era inválido). */
+.modal {
   display: none;
   position: fixed;
   z-index: 1000;
@@ -143,56 +300,104 @@ body {
   top: 0;
   width: 100%;
   height: 100%;
-  background-color: rgba(0,0,0,0.9);
+  background-color: rgba(0, 0, 0, 0.75);
   justify-content: center;
   align-items: center;
-  flex-direction: column;
+  padding: 16px;
 }
 
-.galeria-conteudo {
-  max-width: 90%;
-  max-height: 80%;
-  border-radius: 10px;
-  object-fit: contain;
+.modal.aberto {
+  display: flex;
 }
 
-.galeria-nome {
-  color: white;
-  margin-top: 15px;
-  font-size: 20px;
-  text-align: center;
-}
-
-.fechar {
-  position: absolute;
-  top: 20px;
-  right: 40px;
-  color: white;
-  font-size: 40px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.fechar:hover { color: #d97706; }
-
-.seta {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 50px;
-  color: white;
-  cursor: pointer;
+.modal-conteudo {
+  background: #fff;
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 16px;
   padding: 20px;
-  user-select: none;
-  transition: 0.3s;
+  text-align: center;
+  position: relative;
 }
 
-.seta:hover { color: #d97706; }
+.modal-conteudo img {
+  width: 100%;
+  max-height: 340px;
+  object-fit: contain;
+  border-radius: 12px;
+  background: #FFE55C;
+  margin-bottom: 14px;
+}
 
-.anterior { left: 20px; }
-.proxima { right: 20px; }
+.modal-fechar {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  background: #fff;
+  border: 2px solid #ddd;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 24px;
+  line-height: 1;
+  font-weight: bold;
+  color: #800020;
+  cursor: pointer;
+}
 
-.card-produto img { cursor: pointer; transition: 0.3s; }
-.card-produto img:hover { opacity: 0.8; }
+.modal-fechar:hover {
+  border-color: #d97706;
+  color: #d97706;
+}
+
+.modal-categoria {
+  color: #d97706;
+  font-size: 13px;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.modal-conteudo h2 {
+  color: #800020;
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.modal-descricao {
+  color: #333;
+  font-size: 15px;
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.modal-estoque {
+  font-size: 14px;
+  font-weight: bold;
+  margin: 8px 0 16px 0;
+}
+
+@media (max-width: 768px) {
+  body {
+    padding: 10px;
+  }
+
+  .card {
+    padding: 20px 12px;
+  }
+
+  .letreiro p {
+    font-size: 1em;
+  }
+
+  .toolbar {
+    top: 0;
+  }
+
+  .modal-conteudo img {
+    max-height: 260px;
   }
 }
+
