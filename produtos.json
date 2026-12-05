@@ -3,8 +3,8 @@
     "id": 1,
     "nome": "Cadeira de Rodas D600",
     "categoria": "Cadeiras de Rodas",
-    "preco_avista": 1800,
-    "preco_cartao": 1850,
+    "preco_avista": 1700,
+    "preco_cartao": 1800,
      "imagem": "cadeira-de-roda-D600.jpg",
     "descricao": "Cadeira de Rodas D600",
     "estoque": 10
@@ -14,7 +14,7 @@
     "nome": "Cadeira de Rodas D400",
     "categoria": "Cadeiras de Rodas",
     "preco_avista": 1500,
-    "preco_cartao": 1680,
+    "preco_cartao": 1650,
     "imagem": "cadeira-de-rodas-D400.jpg",
     "descricao": "Cadeira de Rodas D400",
     "estoque": 10
@@ -33,8 +33,8 @@
     "id": 4,
     "nome": "Cadeira de Rodas D100",
     "categoria": "Cadeiras de Rodas",
-    "preco_avista": 950,
-    "preco_cartao": 963,
+    "preco_avista": 900,
+    "preco_cartao": 960,
      "imagem": "cadeira-de-roda-D100.jpg",
     "descricao": "Cadeira de Rodas D100",
     "estoque": 10
@@ -53,8 +53,8 @@
     "id": 6,
     "nome": "Cadeira de rodas CDS pneu inflavel",
     "categoria": "Cadeiras de Rodas",
-    "preco_avista": 750,
-    "preco_cartao": 800,
+    "preco_avista": 600,
+    "preco_cartao": 650,
     "imagem": "cadeira-cds.jpg",
     "descricao": "Cadeira de rodas CDS pneu inflavel",
     "estoque": 10
@@ -63,8 +63,8 @@
     "id": 7,
     "nome": "Cadeira de rodas Prolife simples",
     "categoria": "Cadeiras de Rodas",
-    "preco_avista": 700,
-    "preco_cartao": 880,
+    "preco_avista": 500,
+    "preco_cartao": 550,
     "imagem": "cadeira-de-rodas-simples-inflavel-prolife.jpg",
     "descricao": "Cadeira de rodas Prolife simples pneu macico",
     "estoque": 10
@@ -73,8 +73,8 @@
     "id": 8,
     "nome": "Cadeira de rodas MM simples",
     "categoria": "Cadeiras de Rodas",
-    "preco_avista": 600,
-    "preco_cartao": 680,
+    "preco_avista": 500,
+    "preco_cartao": 550,
      "imagem": "cadeira-de-rodas-MM.jpg",
     "descricao": "Cadeira de rodas MM simples pneu macico",
     "estoque": 10
@@ -88,17 +88,7 @@
     "imagem": "cadeira-de-rodas-120KG-mm.jpg",
     "descricao": "Cadeira de rodas 120KG mm",
     "estoque": 10
-  },
-  {
-    "id": 10,
-    "nome": "Cadeira Higienica 120KG CDS",
-    "categoria": "Cadeiras Higienicas",
-    "preco_avista": 500,
-    "preco_cartao": 530,
-    "imagem": "cadeira-higienica-120kg-CDS.jpg",
-    "descricao": "Cadeira Higienica 120KG CDS",
-    "estoque": 10
-  },
+  },
   {
     "id": 11,
     "nome": "Meias de compressao Sigvaris",
