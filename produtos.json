@@ -482,11 +482,11 @@
     },
   {
      "id": 28,  
-    "nome": "cadeira-motorizada-D800.jpg",
+    "nome": "cadeira-motorizada-dellamed-D800.jpg",
     "categoria": "Cadeira de Rodas Motorizada",
     "preco_avista": 6500,
     "preco_cartao": 7000,
-      "imagem": "cadeira-de-rodas-motorizada.jpg",
+      "imagem": "cadeira-motorizada-dellamed-D800.jpg",
     "descricao": "Cadeira Motorizada 130",
     "estoque": 10  
 }
