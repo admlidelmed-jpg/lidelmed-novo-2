@@ -474,10 +474,20 @@
     "id": 28,  
     "nome": "Cadeira de rodas Rotorizada Freedom",
     "categoria": "Cadeira de Rodas Motorizada",
-    "preco_avista": 6500,
-    "preco_cartao": 7000,
+    "preco_avista": 7500,
+    "preco_cartao": 8000,
       "imagem": "cadeira-de-rodas-motorizada.jpg",
     "descricao": "Cadeira Motorizada 120kg",
     "estoque": 10
+    },
+  {
+     "id": 28,  
+    "nome": "cadeira-motorizada-D800.jpg",
+    "categoria": "Cadeira de Rodas Motorizada",
+    "preco_avista": 6500,
+    "preco_cartao": 7000,
+      "imagem": "cadeira-de-rodas-motorizada.jpg",
+    "descricao": "Cadeira Motorizada 130",
+    "estoque": 10  
 }
 ]
