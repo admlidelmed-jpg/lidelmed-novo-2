@@ -334,8 +334,8 @@
     "id": 37,
     "nome": "Cadeira Higienica CDS",
     "categoria": "Cadeiras Higienicas",
-    "preco_avista": 400,
-    "preco_cartao": 450,
+    "preco_avista": 380,
+    "preco_cartao": 400,
     "imagem": "cadeira-higienica-CDS.jpg",
     "descricao": "Cadeira Higienica CDS",
     "estoque": 10
